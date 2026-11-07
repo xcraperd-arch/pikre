@@ -1,3 +1,4 @@
+// @ts-expect-error - provided by the Bun test runner
 import { describe, expect, test } from "bun:test";
 import { stripTracking, buildUtm, slugify, contrastRatio, phishingHeuristics, csvToJson } from "./tools";
 
