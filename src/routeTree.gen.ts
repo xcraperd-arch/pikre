@@ -18,7 +18,6 @@ import { Route as CompareRouteImport } from './routes/compare'
 import { Route as DiscoverRouteImport } from './routes/discover'
 import { Route as InfrastructureRouteImport } from './routes/infrastructure'
 import { Route as IngestRouteImport } from './routes/ingest'
-import { Route as ToolsRouteImport } from './routes/tools'
 import { Route as TwinsRouteImport } from './routes/twins'
 import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
@@ -69,11 +68,6 @@ const IngestRoute = IngestRouteImport.update({
   path: '/ingest',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ToolsRoute = ToolsRouteImport.update({
-  id: '/tools',
-  path: '/tools',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const TwinsRoute = TwinsRouteImport.update({
   id: '/twins',
   path: '/twins',
@@ -109,7 +103,6 @@ export interface FileRoutesByFullPath {
   '/discover': typeof DiscoverRoute
   '/infrastructure': typeof InfrastructureRoute
   '/ingest': typeof IngestRoute
-  '/tools': typeof ToolsRoute
   '/twins': typeof TwinsRoute
   '/settings': typeof AuthenticatedSettingsRoute
   '/api/chat': typeof ApiChatRoute
@@ -125,7 +118,6 @@ export interface FileRoutesByTo {
   '/discover': typeof DiscoverRoute
   '/infrastructure': typeof InfrastructureRoute
   '/ingest': typeof IngestRoute
-  '/tools': typeof ToolsRoute
   '/twins': typeof TwinsRoute
   '/settings': typeof AuthenticatedSettingsRoute
   '/api/chat': typeof ApiChatRoute
@@ -143,7 +135,6 @@ export interface FileRoutesById {
   '/discover': typeof DiscoverRoute
   '/infrastructure': typeof InfrastructureRoute
   '/ingest': typeof IngestRoute
-  '/tools': typeof ToolsRoute
   '/twins': typeof TwinsRoute
   '/_authenticated/settings': typeof AuthenticatedSettingsRoute
   '/api/chat': typeof ApiChatRoute
@@ -161,7 +152,6 @@ export interface FileRouteTypes {
     | '/discover'
     | '/infrastructure'
     | '/ingest'
-    | '/tools'
     | '/twins'
     | '/settings'
     | '/api/chat'
@@ -177,7 +167,6 @@ export interface FileRouteTypes {
     | '/discover'
     | '/infrastructure'
     | '/ingest'
-    | '/tools'
     | '/twins'
     | '/settings'
     | '/api/chat'
@@ -194,7 +183,6 @@ export interface FileRouteTypes {
     | '/discover'
     | '/infrastructure'
     | '/ingest'
-    | '/tools'
     | '/twins'
     | '/_authenticated/settings'
     | '/api/chat'
@@ -212,7 +200,6 @@ export interface RootRouteChildren {
   DiscoverRoute: typeof DiscoverRoute
   InfrastructureRoute: typeof InfrastructureRoute
   IngestRoute: typeof IngestRoute
-  ToolsRoute: typeof ToolsRoute
   TwinsRoute: typeof TwinsRoute
   ApiChatRoute: typeof ApiChatRoute
   ApiPublicV1SlugRoute: typeof ApiPublicV1SlugRoute
@@ -281,13 +268,6 @@ declare module '@tanstack/react-router' {
       path: '/ingest'
       fullPath: '/ingest'
       preLoaderRoute: typeof IngestRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/tools': {
-      id: '/tools'
-      path: '/tools'
-      fullPath: '/tools'
-      preLoaderRoute: typeof ToolsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/twins': {
@@ -359,7 +339,6 @@ const rootRouteChildren: RootRouteChildren = {
   DiscoverRoute: DiscoverRoute,
   InfrastructureRoute: InfrastructureRoute,
   IngestRoute: IngestRoute,
-  ToolsRoute: ToolsRoute,
   TwinsRoute: TwinsRoute,
   ApiChatRoute: ApiChatRoute,
   ApiPublicV1SlugRoute: ApiPublicV1SlugRoute,
