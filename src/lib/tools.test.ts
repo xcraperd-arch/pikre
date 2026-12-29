@@ -1,6 +1,7 @@
 // @ts-expect-error - provided by the Bun test runner
 import { describe, expect, test } from "bun:test";
 import { stripTracking, buildUtm, slugify, contrastRatio, phishingHeuristics, csvToJson } from "./tools";
+import { EVERYDAY_TOOLS, runEverydayTool } from "./everyday-tools";
 
 describe("toolkit", () => {
   test("stripTracking removes utm and fbclid, keeps real params", () => {
@@ -24,5 +25,26 @@ describe("toolkit", () => {
   });
   test("csvToJson", () => {
     expect(csvToJson("a,b\n1,2")).toEqual([{ a: "1", b: "2" }]);
+  });
+  test("everyday toolkit contains 50 tools with unique ids", () => {
+    expect(EVERYDAY_TOOLS).toHaveLength(50);
+    expect(new Set(EVERYDAY_TOOLS.map((tool) => tool.id)).size).toBe(50);
+  });
+  test("date helpers count days and reject impossible dates", () => {
+    expect(runEverydayTool("days-between", "2026-12-01, 2026-12-04")).toContain("3 days");
+    expect(() => runEverydayTool("weekday", "2026-02-30")).toThrow("does not exist");
+  });
+  test("date helpers use a supplied current date for age and birthday countdown", () => {
+    const now = new Date("2026-06-15T12:00:00.000Z");
+    expect(runEverydayTool("age", "2000-06-15", now)).toBe("26 years, 0 months, and 0 days old.");
+    expect(runEverydayTool("birthday-countdown", "2000-06-20", now)).toContain("5 days");
+  });
+  test("money helpers calculate bill splits and discount totals", () => {
+    expect(runEverydayTool("split-bill", "96, 4")).toContain("$24.00 each");
+    expect(runEverydayTool("discount", "80, 25")).toContain("$60.00");
+  });
+  test("simple writing tools produce editable starter copy", () => {
+    expect(runEverydayTool("thank-you", "helping me move")).toContain("Thank you so much");
+    expect(runEverydayTool("checklist", "prepare for a trip")).toContain("☐ Gather what you need");
   });
 });

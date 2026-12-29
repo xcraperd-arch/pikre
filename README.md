@@ -37,6 +37,7 @@ X-Ray, mined third-party reviews, and an optional live browser session.
 | **Reality vs Claimed** | Firecrawl search + scrape mines real third-party reviews, tags sentiment and red flags, and contrasts what the site claims with what reviewers report. Cached in `twin_reviews`. |
 | **Visual panel** | Full-page screenshot of the analyzed URL. |
 | **Live Interaction** | Optional: connect a **self-hosted Playwright worker** (`infra/browser-worker`) and click, fill, scroll and extract on the live page from PIKR's UI. |
+| **Everyday toolkit** | 50 additional browser-only helpers for dates and time, writing, planning, shopping math, and common digital tasks. No sign-in required. |
 | **Twin library** | Every analysis is stored. Signed-in users get a private library; public twins are browsable at `/twins`. |
 | **Auth** | Email/password + Google sign-in, RLS-scoped per-user data, profile and plan record. |
 

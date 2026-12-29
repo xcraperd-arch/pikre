@@ -34,9 +34,16 @@ Every item below is implemented in this repository.
 43. CORS-enabled `GET /api/public/v1/:slug`
 
 ## Toolkit (`/tools`, runs in the browser)
-44. Phishing link checker  45. Tracker stripper  46. URL inspector  47. UTM builder
-48. Readability and word stats  49. Email and link extractor  50. Password strength  51. JWT decoder
-52. WCAG contrast checker  53. CSV→JSON  54. JSON formatter  55. Slug generator  56. Base64  57. Timestamp converter
+Existing utilities: phishing link checker, tracker stripper, URL inspector, UTM builder, readability and word stats, email and link extractor, password strength estimate, JWT decoder, WCAG contrast checker, CSV→JSON, JSON formatter, slug generator, Base64 encoder/decoder, and timestamp converter.
+
+50 additional quick helpers, grouped for easier browsing:
+- **Dates & time (18):** countdown, days between dates, date add/subtract, weekday, ISO week number, quarter, leap year, age, birthday countdown, working-day count, time duration, timestamp/date conversion, time-zone display, date in words/formats, next seven dates.
+- **Writing & messages (10):** friendly rewrite, shorter text, email starter, out-of-office reply, thank-you, apology, agenda, social caption, gentle reminder, birthday and follow-up messages.
+- **Planning (10):** task checklist, packing and grocery lists, day plan, event timeline, study session, cleaning plan, habit starter, weekend plan, and meeting prep.
+- **Money & shopping (7):** tip, bill split, sale price, tax estimate, unit price comparison, savings goal, and price change calculator.
+- **Digital life (5):** on-device password generator, filename cleanup, calendar invitation text, tracking-link cleaner, and conversation starter.
+
+The 50 helpers run locally in the browser and need no account. Results are suggestions or estimates: the money helpers use USD, and the time-zone helper treats entered date/time as the device's local time.
 
 ## Self-hosting (`/infrastructure`)
 58. Docker Compose stack (app + pgvector Postgres + Playwright worker)  59. Dockerfiles  60. Downloadable env template

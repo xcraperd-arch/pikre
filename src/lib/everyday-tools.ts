@@ -31,7 +31,7 @@ export const EVERYDAY_TOOLS: ToolDefinition[] = [
   { id: "duration", title: "Time between two times", category: "Dates & time", description: "Work out the length of a shift or break.", example: "09:15, 17:45" },
   { id: "unix-to-date", title: "Timestamp to date", category: "Dates & time", description: "Turn a Unix timestamp into a readable date.", example: "1797331200" },
   { id: "date-to-unix", title: "Date to timestamp", category: "Dates & time", description: "Turn a date into a Unix timestamp.", example: "2026-12-15" },
-  { id: "time-zone", title: "Time in another city", category: "Dates & time", description: "See one moment in a different time zone.", example: "2026-12-15T09:00, America/New_York, Europe/London" },
+  { id: "time-zone", title: "Time in another city", category: "Dates & time", description: "Convert an ISO time to another time zone.", example: "2026-12-15T09:00-05:00, Europe/London" },
   { id: "date-words", title: "Date in words", category: "Dates & time", description: "Make a date easy to read aloud.", example: "2026-12-15" },
   { id: "date-format", title: "Date format helper", category: "Dates & time", description: "See a date in common formats.", example: "2026-12-15" },
   { id: "next-week", title: "Next seven dates", category: "Dates & time", description: "Create a simple list of the next seven dates.", example: "2026-12-15" },
@@ -227,14 +227,14 @@ export function runEverydayTool(id: string, rawInput: string, now = new Date()):
     }
     case "date-to-unix": return `Seconds: ${Math.floor(parseDate(input).getTime() / 1000)}\nMilliseconds: ${parseDate(input).getTime()}`;
     case "time-zone": {
-      const [instant, fromZone, toZone] = input.split(",").map((part) => part.trim());
-      if (!instant || !fromZone || !toZone) throw new Error("Enter date and time, source time zone, and destination time zone, separated by commas.");
+      const [instant, toZone] = input.split(",").map((part) => part.trim());
+      if (!instant || !toZone) throw new Error("Enter a date/time with its time-zone offset and a destination zone, separated by commas.");
+      if (!/(Z|[+-]\d{2}:\d{2})$/i.test(instant)) throw new Error("Include a time-zone offset, such as 2026-12-15T09:00-05:00 or 2026-12-15T14:00Z.");
       const parsed = new Date(instant);
-      if (Number.isNaN(parsed.getTime())) throw new Error("Use a date and time such as 2026-12-15T09:00.");
+      if (Number.isNaN(parsed.getTime())) throw new Error("Use a date/time such as 2026-12-15T09:00-05:00.");
       try {
-        const source = new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short", timeZone: fromZone }).format(parsed);
         const destination = new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short", timeZone: toZone }).format(parsed);
-        return `${source} (${fromZone})\n${destination} (${toZone})\nNote: the entered date and time is treated as your device's local time.`;
+        return `Entered time: ${instant}\nIn ${toZone}: ${destination}`;
       } catch { throw new Error("Check that both time-zone names are valid, for example Europe/Paris."); }
     }
     case "date-words": return new Intl.DateTimeFormat(undefined, { dateStyle: "full", timeZone: "UTC" }).format(parseDate(input));
@@ -308,7 +308,7 @@ export function runEverydayTool(id: string, rawInput: string, now = new Date()):
     case "conversation-starter": return `Try asking: “What's one thing you're looking forward to this week?”\nFor: ${messageTopic(input)}`;
     case "friendly-rewrite": return `Hi! ${messageTopic(input).replace(/[.!?]+$/, "")}, when you get a chance. Thanks so much!`;
     case "shorten": {
-      const text = messageTopic(input).replace(/\bI am writing to let you know that\b/gi, "Just a note:").replace(/\bapproximately\b/gi, "about").replace(/\barriving\b/gi, "there");
+      const text = messageTopic(input).replace(/\bI am writing to let you know that\b/gi, "Just a note:").replace(/\bwill be arriving\b/gi, "will be there").replace(/\bapproximately\b/gi, "about");
       return text.length > 180 ? `${text.slice(0, 177).trimEnd()}…` : text;
     }
     case "professional-email": return `Subject: ${messageTopic(input)}\n\nHello,\n\nI hope you're doing well. I'm reaching out to ${input.trim().replace(/[.!?]+$/, "")}. When you have a moment, please let me know.\n\nThank you,\n[Your name]`;
