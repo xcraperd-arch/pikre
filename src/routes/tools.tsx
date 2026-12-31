@@ -8,10 +8,11 @@ import { Card } from "@/components/PageShell";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { EVERYDAY_CATEGORIES, EVERYDAY_TOOLS, runEverydayTool } from "@/lib/everyday-tools";
+import * as T from "@/lib/tools";
 
 const toolsSearchSchema = z.object({
   q: fallback(z.string(), "").default(""),
-  category: fallback(z.string(), "Dates & time").default("Dates & time"),
+  category: fallback(z.string(), "All tools").default("All tools"),
 });
 
 export const Route = createFileRoute("/tools")({
@@ -43,7 +44,7 @@ const descriptions: Record<string, string> = {
   "unit-price": "Price 1, quantity 1, price 2, quantity 2",
   "savings-goal": "Goal amount, already saved, number of months",
   "price-drop": "Earlier price, current price",
-  "time-zone": "Local date/time, source zone, destination zone",
+  "time-zone": "Date/time with UTC offset, destination zone",
   "calendar-invite": "Event name, date and time",
 };
 
@@ -56,9 +57,9 @@ function ToolsPage() {
   const [copied, setCopied] = useState(false);
 
   const query = search.q;
-  const activeCategory = EVERYDAY_CATEGORIES.includes(search.category as (typeof EVERYDAY_CATEGORIES)[number])
+  const activeCategory = search.category === "All tools" || EVERYDAY_CATEGORIES.includes(search.category as (typeof EVERYDAY_CATEGORIES)[number])
     ? search.category
-    : "Dates & time";
+    : "All tools";
   const visibleTools = useMemo(() => {
     const normalized = query.trim().toLocaleLowerCase();
     return EVERYDAY_TOOLS.filter((tool) => {
@@ -130,7 +131,7 @@ function ToolsPage() {
           </div>
 
           <div className="mt-5 flex gap-2 overflow-x-auto pb-2" aria-label="Tool categories">
-            {EVERYDAY_CATEGORIES.map((category) => (
+            {["All tools", ...EVERYDAY_CATEGORIES].map((category) => (
               <Button
                 key={category}
                 type="button"
@@ -219,8 +220,117 @@ function ToolsPage() {
           <p className="mt-8 text-xs leading-5 text-muted-foreground">
             Money estimates use USD and do not include local fees unless entered. Date and time results use your device settings where noted. Generated writing is a starting point—please review it before sending.
           </p>
+          <OriginalToolkit />
         </div>
       </main>
     </div>
+  );
+}
+
+function SmallTool({ title, description, children }: { title: string; description: string; children: React.ReactNode }) {
+  return (
+    <Card className="min-w-0 p-4">
+      <h3 className="font-medium">{title}</h3>
+      <p className="mb-3 mt-1 text-xs text-muted-foreground">{description}</p>
+      {children}
+    </Card>
+  );
+}
+
+function SmallResult({ value }: { value: unknown }) {
+  return <pre className="mt-2 max-h-40 overflow-auto whitespace-pre-wrap break-all rounded-md bg-muted p-2 text-xs">{typeof value === "string" ? value : JSON.stringify(value, null, 2)}</pre>;
+}
+
+function OriginalToolkit() {
+  const [phishing, setPhishing] = useState("http://secure-login.example.xyz/verify");
+  const [url, setUrl] = useState("https://example.com/p?id=4&utm_source=x&fbclid=abc");
+  const [base, setBase] = useState("example.com");
+  const [utmSource, setUtmSource] = useState("newsletter");
+  const [utmMedium, setUtmMedium] = useState("email");
+  const [utmCampaign, setUtmCampaign] = useState("launch");
+  const [text, setText] = useState("PIKR turns any link into intelligence. Contact hi@pikr.ai or visit https://pikr.ai today.");
+  const [password, setPassword] = useState("");
+  const [jwt, setJwt] = useState("");
+  const [foreground, setForeground] = useState("#111111");
+  const [background, setBackground] = useState("#ffffff");
+  const [csv, setCsv] = useState("name,price\nPro,19\nBusiness,99");
+  const [json, setJson] = useState('{"a":1,"b":[1,2]}');
+  const [slug, setSlug] = useState("Hello World — Café Launch!");
+  const [base64, setBase64] = useState("aGVsbG8gcGlrcg==");
+  const [timestamp, setTimestamp] = useState("");
+
+  const attempt = <TValue,>(run: () => TValue): TValue | string => {
+    try { return run(); } catch (error) { return error instanceof Error ? error.message : "Please check the input and try again."; }
+  };
+
+  const ratio = T.contrastRatio(foreground, background);
+  return (
+    <section className="mt-12 border-t border-border pt-8">
+      <div className="mb-4">
+        <h2 className="text-xl font-semibold">Original PIKR toolkit</h2>
+        <p className="mt-1 text-sm text-muted-foreground">The original 14 browser utilities are still here.</p>
+      </div>
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <SmallTool title="Phishing link checker" description="Look for common signs of a suspicious link.">
+          <Input aria-label="Link to check for phishing" value={phishing} onChange={(event) => setPhishing(event.target.value)} />
+          <SmallResult value={T.phishingHeuristics(phishing)} />
+        </SmallTool>
+        <SmallTool title="Tracker stripper" description="Remove common tracking tags from a link.">
+          <Input aria-label="Link to clean" value={url} onChange={(event) => setUrl(event.target.value)} />
+          <SmallResult value={attempt(() => T.stripTracking(url))} />
+        </SmallTool>
+        <SmallTool title="URL inspector" description="See the parts of a website link.">
+          <SmallResult value={attempt(() => T.parseUrl(url))} />
+        </SmallTool>
+        <SmallTool title="UTM campaign builder" description="Add campaign labels to a link.">
+          <Input aria-label="Campaign link" value={base} onChange={(event) => setBase(event.target.value)} />
+          <div className="mt-2 grid grid-cols-3 gap-1">
+            <Input aria-label="Campaign source" value={utmSource} onChange={(event) => setUtmSource(event.target.value)} />
+            <Input aria-label="Campaign medium" value={utmMedium} onChange={(event) => setUtmMedium(event.target.value)} />
+            <Input aria-label="Campaign name" value={utmCampaign} onChange={(event) => setUtmCampaign(event.target.value)} />
+          </div>
+          <SmallResult value={attempt(() => T.buildUtm(base, { source: utmSource, medium: utmMedium, campaign: utmCampaign }))} />
+        </SmallTool>
+        <SmallTool title="Readability & word stats" description="Count words and estimate reading ease.">
+          <Textarea aria-label="Text for readability check" rows={3} value={text} onChange={(event) => setText(event.target.value)} />
+          <SmallResult value={T.wordStats(text)} />
+        </SmallTool>
+        <SmallTool title="Email & link extractor" description="Find email addresses and website links in text.">
+          <SmallResult value={T.extractEmailsAndLinks(text)} />
+        </SmallTool>
+        <SmallTool title="Password strength" description="A rough estimate, calculated on this device.">
+          <Input aria-label="Password to estimate" type="password" value={password} onChange={(event) => setPassword(event.target.value)} />
+          <SmallResult value={T.passwordStrength(password)} />
+        </SmallTool>
+        <SmallTool title="JWT decoder" description="Read token contents; this does not verify the signature.">
+          <Textarea aria-label="JWT to decode" rows={2} placeholder="Paste token" value={jwt} onChange={(event) => setJwt(event.target.value)} />
+          {jwt && <SmallResult value={attempt(() => T.decodeJwt(jwt))} />}
+        </SmallTool>
+        <SmallTool title="Color contrast" description="Check text contrast against a background color.">
+          <div className="flex items-center gap-3"><label className="flex items-center gap-2 text-xs">Text <Input aria-label="Text color" className="h-9 w-12 p-1" type="color" value={foreground} onChange={(event) => setForeground(event.target.value)} /></label><label className="flex items-center gap-2 text-xs">Background <Input aria-label="Background color" className="h-9 w-12 p-1" type="color" value={background} onChange={(event) => setBackground(event.target.value)} /></label></div>
+          <SmallResult value={`${ratio}:1 — AA ${ratio >= 4.5 ? "pass" : "fail"}, AAA ${ratio >= 7 ? "pass" : "fail"}`} />
+        </SmallTool>
+        <SmallTool title="CSV to JSON" description="Turn simple comma-separated rows into JSON.">
+          <Textarea aria-label="CSV input" rows={3} value={csv} onChange={(event) => setCsv(event.target.value)} />
+          <SmallResult value={attempt(() => T.csvToJson(csv))} />
+        </SmallTool>
+        <SmallTool title="JSON formatter" description="Check and neatly format JSON text.">
+          <Textarea aria-label="JSON input" rows={3} value={json} onChange={(event) => setJson(event.target.value)} />
+          <SmallResult value={attempt(() => JSON.stringify(JSON.parse(json), null, 2))} />
+        </SmallTool>
+        <SmallTool title="Slug generator" description="Make a title URL-friendly.">
+          <Input aria-label="Text to turn into a slug" value={slug} onChange={(event) => setSlug(event.target.value)} />
+          <SmallResult value={T.slugify(slug)} />
+        </SmallTool>
+        <SmallTool title="Base64 encode & decode" description="Convert text to or from Base64.">
+          <Input aria-label="Base64 text" value={base64} onChange={(event) => setBase64(event.target.value)} />
+          <SmallResult value={{ encoded: attempt(() => btoa(unescape(encodeURIComponent(base64)))), decoded: attempt(() => decodeURIComponent(escape(atob(base64)))) }} />
+        </SmallTool>
+        <SmallTool title="Timestamp converter" description="Convert Unix seconds or milliseconds to a date.">
+          <Input aria-label="Unix timestamp" value={timestamp} onChange={(event) => setTimestamp(event.target.value)} placeholder="Enter a timestamp" />
+          {timestamp && <SmallResult value={attempt(() => new Date(Number(timestamp) * (timestamp.length > 11 ? 1 : 1000)).toISOString())} />}
+        </SmallTool>
+      </div>
+    </section>
   );
 }

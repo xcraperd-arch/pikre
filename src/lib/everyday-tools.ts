@@ -33,7 +33,6 @@ export const EVERYDAY_TOOLS: ToolDefinition[] = [
   { id: "date-to-unix", title: "Date to timestamp", category: "Dates & time", description: "Turn a date into a Unix timestamp.", example: "2026-12-15" },
   { id: "time-zone", title: "Time in another city", category: "Dates & time", description: "Convert an ISO time to another time zone.", example: "2026-12-15T09:00-05:00, Europe/London" },
   { id: "date-words", title: "Date in words", category: "Dates & time", description: "Make a date easy to read aloud.", example: "2026-12-15" },
-  { id: "date-format", title: "Date format helper", category: "Dates & time", description: "See a date in common formats.", example: "2026-12-15" },
   { id: "next-week", title: "Next seven dates", category: "Dates & time", description: "Create a simple list of the next seven dates.", example: "2026-12-15" },
   { id: "friendly-rewrite", title: "Make this friendlier", category: "Writing & messages", description: "Soften a short message without changing its meaning.", example: "Please send the file today." },
   { id: "shorten", title: "Shorten this message", category: "Writing & messages", description: "Turn a longer note into a quick, clear version.", example: "I am writing to let you know that I will be arriving approximately ten minutes late." },
