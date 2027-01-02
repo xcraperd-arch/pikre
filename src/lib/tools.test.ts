@@ -1,7 +1,7 @@
 // @ts-expect-error - provided by the Bun test runner
 import { describe, expect, test } from "bun:test";
 import { stripTracking, buildUtm, slugify, contrastRatio, phishingHeuristics, csvToJson } from "./tools";
-import { EVERYDAY_TOOLS, runEverydayTool } from "./everyday-tools";
+import { EVERYDAY_TOOLS, getEverydayToolExample, runEverydayTool } from "./everyday-tools";
 
 describe("toolkit", () => {
   test("stripTracking removes utm and fbclid, keeps real params", () => {
@@ -33,6 +33,15 @@ describe("toolkit", () => {
   test("date helpers count days and reject impossible dates", () => {
     expect(runEverydayTool("days-between", "2026-12-01, 2026-12-04")).toContain("3 days");
     expect(() => runEverydayTool("weekday", "2026-02-30")).toThrow("does not exist");
+  });
+  test("ISO week numbering handles dates at the year boundary", () => {
+    expect(runEverydayTool("week-number", "2021-01-01")).toContain("Week 53 of 2020");
+    expect(runEverydayTool("week-number", "2021-01-04")).toContain("Week 1 of 2021");
+  });
+  test("date examples stay current instead of aging out", () => {
+    const now = new Date("2026-12-31T12:00:00.000Z");
+    expect(getEverydayToolExample("days-until", now)).toBe("2027-01-30");
+    expect(runEverydayTool("days-until", getEverydayToolExample("days-until", now), now)).toBe("30 days to go.");
   });
   test("date helpers use a supplied current date for age and birthday countdown", () => {
     const now = new Date("2026-06-15T12:00:00.000Z");

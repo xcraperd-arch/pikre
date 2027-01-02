@@ -17,27 +17,28 @@ type ToolDefinition = {
 };
 
 export const EVERYDAY_TOOLS: ToolDefinition[] = [
-  { id: "days-until", title: "Countdown to a date", category: "Dates & time", description: "See how many days are left.", example: "2026-12-25" },
-  { id: "days-between", title: "Days between two dates", category: "Dates & time", description: "Count the days between dates.", example: "2026-12-01, 2026-12-25" },
-  { id: "add-days", title: "Add days to a date", category: "Dates & time", description: "Find the date after a number of days.", example: "2026-12-15, 30" },
-  { id: "subtract-days", title: "Subtract days from a date", category: "Dates & time", description: "Find the date a number of days earlier.", example: "2026-12-15, 14" },
-  { id: "weekday", title: "What day is that?", category: "Dates & time", description: "Find the weekday for any date.", example: "2026-12-25" },
-  { id: "week-number", title: "Week number finder", category: "Dates & time", description: "Find the calendar week of a date.", example: "2026-12-15" },
-  { id: "quarter", title: "Quarter finder", category: "Dates & time", description: "See which business quarter a date falls in.", example: "2026-12-15" },
+  { id: "days-until", title: "Countdown to a date", category: "Dates & time", description: "See how many days are left.", example: "2027-01-30" },
+  { id: "days-between", title: "Days between two dates", category: "Dates & time", description: "Count the days between dates.", example: "2027-01-01, 2027-01-08" },
+  { id: "add-days", title: "Add days to a date", category: "Dates & time", description: "Find the date after a number of days.", example: "2027-01-01, 30" },
+  { id: "subtract-days", title: "Subtract days from a date", category: "Dates & time", description: "Find the date a number of days earlier.", example: "2027-01-01, 14" },
+  { id: "weekday", title: "What day is that?", category: "Dates & time", description: "Find the weekday for any date.", example: "2027-01-01" },
+  { id: "week-number", title: "Week number finder", category: "Dates & time", description: "Find the calendar week of a date.", example: "2027-01-01" },
+  { id: "quarter", title: "Quarter finder", category: "Dates & time", description: "See which business quarter a date falls in.", example: "2027-01-01" },
   { id: "leap-year", title: "Leap year checker", category: "Dates & time", description: "Check whether a year has February 29.", example: "2028" },
   { id: "age", title: "Age calculator", category: "Dates & time", description: "Calculate age from a birthday.", example: "1995-06-15" },
   { id: "birthday-countdown", title: "Birthday countdown", category: "Dates & time", description: "Find days until the next birthday.", example: "1995-06-15" },
-  { id: "workdays", title: "Working-day counter", category: "Dates & time", description: "Count weekdays between two dates, excluding the start date.", example: "2026-12-01, 2026-12-15" },
+  { id: "workdays", title: "Working-day counter", category: "Dates & time", description: "Count weekdays between two dates, excluding the start date.", example: "2027-01-04, 2027-01-15" },
   { id: "duration", title: "Time between two times", category: "Dates & time", description: "Work out the length of a shift or break.", example: "09:15, 17:45" },
   { id: "unix-to-date", title: "Timestamp to date", category: "Dates & time", description: "Turn a Unix timestamp into a readable date.", example: "1797331200" },
-  { id: "date-to-unix", title: "Date to timestamp", category: "Dates & time", description: "Turn a date into a Unix timestamp.", example: "2026-12-15" },
-  { id: "time-zone", title: "Time in another city", category: "Dates & time", description: "Convert an ISO time to another time zone.", example: "2026-12-15T09:00-05:00, Europe/London" },
-  { id: "date-words", title: "Date in words", category: "Dates & time", description: "Make a date easy to read aloud.", example: "2026-12-15" },
-  { id: "next-week", title: "Next seven dates", category: "Dates & time", description: "Create a simple list of the next seven dates.", example: "2026-12-15" },
+  { id: "date-to-unix", title: "Date to timestamp", category: "Dates & time", description: "Turn a date into a Unix timestamp.", example: "2027-01-01" },
+  { id: "time-zone", title: "Time in another city", category: "Dates & time", description: "Convert an ISO time to another time zone.", example: "2027-01-15T14:00:00Z, Europe/London" },
+  { id: "date-words", title: "Date in words", category: "Dates & time", description: "Make a date easy to read aloud.", example: "2027-01-01" },
+  { id: "date-format", title: "Date format helper", category: "Dates & time", description: "See a date in common formats.", example: "2027-01-01" },
+  { id: "next-week", title: "Next seven dates", category: "Dates & time", description: "Create a simple list of the next seven dates.", example: "2027-01-01" },
   { id: "friendly-rewrite", title: "Make this friendlier", category: "Writing & messages", description: "Soften a short message without changing its meaning.", example: "Please send the file today." },
   { id: "shorten", title: "Shorten this message", category: "Writing & messages", description: "Turn a longer note into a quick, clear version.", example: "I am writing to let you know that I will be arriving approximately ten minutes late." },
   { id: "professional-email", title: "Polite email starter", category: "Writing & messages", description: "Turn a topic into a ready-to-edit email.", example: "Ask for an update on my application" },
-  { id: "out-of-office", title: "Out-of-office reply", category: "Writing & messages", description: "Create a simple away message with your return date.", example: "2026-12-20, 2026-12-28" },
+  { id: "out-of-office", title: "Out-of-office reply", category: "Writing & messages", description: "Create a simple away message with your return date.", example: "2027-01-15, 2027-01-22" },
   { id: "thank-you", title: "Thank-you note", category: "Writing & messages", description: "Draft a warm note for someone's help or gift.", example: "helping me move" },
   { id: "apology", title: "Thoughtful apology", category: "Writing & messages", description: "Start a sincere, straightforward apology.", example: "missing our call" },
   { id: "agenda", title: "Quick meeting agenda", category: "Writing & messages", description: "Make a short agenda from a meeting topic.", example: "Plan the community garden launch" },
@@ -66,7 +67,6 @@ export const EVERYDAY_TOOLS: ToolDefinition[] = [
   { id: "filename", title: "Clean up a file name", category: "Digital life", description: "Make a file name easier to share.", example: "My Summer Photos FINAL!.jpg" },
   { id: "calendar-invite", title: "Calendar invite text", category: "Digital life", description: "Draft a copy-ready event invitation.", example: "Team lunch, 2026-12-18 12:30" },
   { id: "link-cleaner", title: "Clean a shared link", category: "Digital life", description: "Remove common tracking tags from a link.", example: "https://example.com/?utm_source=mail&id=7" },
-  { id: "conversation-starter", title: "Conversation starter", category: "Digital life", description: "Get an easy question for a group chat or meetup.", example: "new team lunch" },
 ];
 
 function parseDate(value: string): Date {
@@ -85,6 +85,26 @@ function parseDate(value: string): Date {
 
 function dateLabel(date: Date): string {
   return date.toISOString().slice(0, 10);
+}
+
+function localDateAtOffset(now: Date, days: number): string {
+  return dateLabel(new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate() + days)));
+}
+
+export function getEverydayToolExample(id: string, now = new Date()): string {
+  const today = localDateAtOffset(now, 0);
+  switch (id) {
+    case "days-until": return localDateAtOffset(now, 30);
+    case "days-between": return `${localDateAtOffset(now, 1)}, ${localDateAtOffset(now, 8)}`;
+    case "add-days": return `${today}, 30`;
+    case "subtract-days": return `${today}, 14`;
+    case "weekday": case "week-number": case "quarter": case "date-to-unix": case "date-words": case "date-format": case "next-week": return today;
+    case "workdays": return `${localDateAtOffset(now, 1)}, ${localDateAtOffset(now, 14)}`;
+    case "unix-to-date": return String(Math.floor(now.getTime() / 1000));
+    case "time-zone": return `${now.toISOString()}, Europe/London`;
+    case "out-of-office": return `${localDateAtOffset(now, 14)}, ${localDateAtOffset(now, 21)}`;
+    default: return EVERYDAY_TOOLS.find((tool) => tool.id === id)?.example ?? "";
+  }
 }
 
 function splitNumbers(input: string, count: number): number[] {
@@ -163,9 +183,11 @@ export function runEverydayTool(id: string, rawInput: string, now = new Date()):
       const date = parseDate(input);
       const thursday = new Date(date);
       thursday.setUTCDate(thursday.getUTCDate() + 4 - (thursday.getUTCDay() || 7));
-      const firstThursday = new Date(Date.UTC(thursday.getUTCFullYear(), 0, 4));
-      firstThursday.setUTCDate(firstThursday.getUTCDate() + 4 - (firstThursday.getUTCDay() || 7));
-      return `Week ${Math.ceil((thursday.getTime() - firstThursday.getTime()) / (7 * 86_400_000)) + 1} of ${thursday.getUTCFullYear()} (ISO week calendar).`;
+      const jan4 = new Date(Date.UTC(thursday.getUTCFullYear(), 0, 4));
+      const firstMonday = new Date(jan4);
+      firstMonday.setUTCDate(jan4.getUTCDate() - ((jan4.getUTCDay() + 6) % 7));
+      const week = Math.floor((thursday.getTime() - firstMonday.getTime()) / (7 * 86_400_000)) + 1;
+      return `Week ${week} of ${thursday.getUTCFullYear()} (ISO week calendar).`;
     }
     case "quarter": {
       const date = parseDate(input);
@@ -304,7 +326,6 @@ export function runEverydayTool(id: string, rawInput: string, now = new Date()):
         return url.toString();
       } catch { throw new Error("Enter a website link such as example.com."); }
     }
-    case "conversation-starter": return `Try asking: “What's one thing you're looking forward to this week?”\nFor: ${messageTopic(input)}`;
     case "friendly-rewrite": return `Hi! ${messageTopic(input).replace(/[.!?]+$/, "")}, when you get a chance. Thanks so much!`;
     case "shorten": {
       const text = messageTopic(input).replace(/\bI am writing to let you know that\b/gi, "Just a note:").replace(/\bwill be arriving\b/gi, "will be there").replace(/\bapproximately\b/gi, "about");

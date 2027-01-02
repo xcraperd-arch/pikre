@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/PageShell";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { EVERYDAY_CATEGORIES, EVERYDAY_TOOLS, runEverydayTool } from "@/lib/everyday-tools";
+import { EVERYDAY_CATEGORIES, EVERYDAY_TOOLS, getEverydayToolExample, runEverydayTool } from "@/lib/everyday-tools";
 import * as T from "@/lib/tools";
 
 const toolsSearchSchema = z.object({
@@ -70,16 +70,17 @@ function ToolsPage() {
   }, [activeCategory, query]);
 
   const changeSearch = (next: { q?: string; category?: string }) => {
-    void navigate({ search: { q: next.q ?? query, category: next.category ?? activeCategory } });
+    void navigate({ search: { q: next.q ?? query, category: next.category ?? activeCategory }, replace: true });
   };
 
   const chooseTool = (toolId: string) => {
     const tool = EVERYDAY_TOOLS.find((item) => item.id === toolId);
     if (!tool) return;
     setSelectedId(tool.id);
-    setInput(tool.example);
+    const example = getEverydayToolExample(tool.id);
+    setInput(example);
     setCopied(false);
-    try { setResult(runEverydayTool(tool.id, tool.example)); }
+    try { setResult(runEverydayTool(tool.id, example)); }
     catch (error) { setResult(error instanceof Error ? error.message : "Please check the example and try again."); }
   };
 
@@ -169,7 +170,7 @@ function ToolsPage() {
               />
               <div className="mt-3 flex flex-wrap gap-2">
                 <Button type="button" onClick={runSelected}>Get my answer</Button>
-                <Button type="button" variant="outline" onClick={() => { setInput(selectedTool.example); setCopied(false); try { setResult(runEverydayTool(selectedTool.id, selectedTool.example)); } catch (error) { setResult(error instanceof Error ? error.message : "Please try again."); } }}>
+                <Button type="button" variant="outline" onClick={() => { const example = getEverydayToolExample(selectedTool.id); setInput(example); setCopied(false); try { setResult(runEverydayTool(selectedTool.id, example)); } catch (error) { setResult(error instanceof Error ? error.message : "Please try again."); } }}>
                   Use example
                 </Button>
               </div>

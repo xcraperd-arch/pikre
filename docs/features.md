@@ -37,11 +37,11 @@ Every item below is implemented in this repository.
 Existing utilities: phishing link checker, tracker stripper, URL inspector, UTM builder, readability and word stats, email and link extractor, password strength estimate, JWT decoder, WCAG contrast checker, CSV→JSON, JSON formatter, slug generator, Base64 encoder/decoder, and timestamp converter.
 
 50 additional quick helpers, grouped for easier browsing:
-- **Dates & time (17):** countdown, days between dates, date add/subtract, weekday, ISO week number, quarter, leap year, age, birthday countdown, working-day count, time duration, timestamp/date conversion, time-zone display, date in words, next seven dates.
-- **Writing & messages (11):** friendly rewrite, shorter text, email starter, out-of-office reply, thank-you, apology, agenda, social caption, gentle reminder, birthday message, and follow-up message.
+- **Dates & time (18):** countdown, days between dates, date add/subtract, weekday, ISO week number, quarter, leap year, age, birthday countdown, working-day count, time duration, timestamp/date conversion, time-zone display, date in words/formats, next seven dates.
+- **Writing & messages (10):** friendly rewrite, shorter text, email starter, out-of-office reply, thank-you, apology, agenda, social caption, gentle reminder, birthday and follow-up messages.
 - **Planning (10):** task checklist, packing and grocery lists, day plan, event timeline, study session, cleaning plan, habit starter, weekend plan, and meeting prep.
 - **Money & shopping (7):** tip, bill split, sale price, tax estimate, unit price comparison, savings goal, and price change calculator.
-- **Digital life (5):** on-device password generator, filename cleanup, calendar invitation text, tracking-link cleaner, and conversation starter.
+- **Digital life (4):** on-device password generator, filename cleanup, calendar invitation text, and tracking-link cleaner.
 
 The 50 helpers run locally in the browser and need no account. Results are suggestions or estimates: the money helpers use USD, and the time-zone helper treats entered date/time as the device's local time.
 
